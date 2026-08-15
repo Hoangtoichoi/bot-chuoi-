@@ -1,7 +1,3 @@
-Ok.
-Tạo bot trước, deploy sau.
-Tao gửi lại code hoàn chỉnh (đã set giá 10k, full tính năng).
-Code bot:
 import json
 import os
 import random
@@ -10,9 +6,8 @@ from datetime import datetime, timedelta, time
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
-# ============ CẤU HÌNH ============
-TOKEN = "DÁN_TOKEN_BOT_VÀO_ĐÂY"
-ADMIN_ID = 123456789          # Dán ID Telegram của mày
+TOKEN = os.getenv("TOKEN")
+ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 PRICE = "10k"
 DATA_FILE = "data.json"
 
@@ -255,8 +250,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-Mày cần làm:
-	1	Copy toàn bộ code trên.
-	2	Thay TOKEN và ADMIN_ID.
-	3	Lưu lại.
-Xong bước này thì nói tao, tao hướng dẫn deploy (free hoặc VPS).
